@@ -1,0 +1,17 @@
+flowchart TD
+    A["Masuk sebagai pemilik atau staf"] --> B["Pilih produk aktif"]
+    B --> C["Pilih masuk atau keluar dan isi jumlah"]
+    C --> D["Periksa perubahan stok lalu konfirmasi"]
+    D --> E{"Hak akses dan input valid?"}
+    E -->|Tidak| F["Tolak tanpa mengubah data"]
+    E -->|Ya| G{"Stok cukup dan data masih sesuai?"}
+    G -->|Tidak| H["Tampilkan stok terbaru dan minta koreksi"]
+    H --> C
+    G -->|Ya| I["Simpan mutasi dan saldo dalam satu transaksi"]
+    I --> J{"Stok akhir di atas minimum?"}
+    J -->|Ya| K["Status Aman dan keluarkan dari antrean"]
+    J -->|Tidak| L["Status Habis atau Menipis dan hitung saran"]
+    L --> M{"Barang sudah diterima?"}
+    M -->|Belum| N["Pertahankan peringatan"]
+    M -->|Ya| O["Buka formulir barang masuk dan periksa jumlah aktual"]
+    O --> D

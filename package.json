@@ -1,0 +1,16 @@
+{
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "prebuild": "node scripts/icons.mjs",
+        "predev": "node scripts/icons.mjs",
+        "build": "vite build",
+        "dev": "vite"
+    },
+    "devDependencies": {
+        "concurrently": "^9.0.1",
+        "laravel-vite-plugin": "^1.2.0",
+        "lucide": "^1.94.0",
+        "vite": "^6.0.11"
+    }
+}

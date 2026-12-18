@@ -1,0 +1,14 @@
+flowchart LR
+    A["Masuk ke RuangStok"] --> B{"Peran dari akun"}
+    B --> C["Pemilik"]
+    B --> D["Staf"]
+    C --> E["Akses bersama"]
+    D --> E
+    C --> F["Khusus pemilik"]
+    E --> G["Cari produk aktif dan lihat stok"]
+    E --> H["Catat barang masuk atau keluar"]
+    E --> I["Lihat peringatan dan saran isi ulang"]
+    D --> J["Lihat riwayat sendiri"]
+    F --> K["Kelola kategori dan produk"]
+    F --> L["Atur stok minimum per produk"]
+    F --> M["Lihat riwayat seluruh pengguna"]
