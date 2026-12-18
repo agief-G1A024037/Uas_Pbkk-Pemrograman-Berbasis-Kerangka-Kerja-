@@ -67,6 +67,6 @@ composer validate --no-check-publish
 npm.cmd run build
 ```
 
-[Pengujian integrasi](tests/Feature/) mencakup T01–T13, termasuk batas waktu WIB, pembatasan percobaan masuk, akses langsung, integritas mutasi, kegagalan INSERT, paginasi dan seed berulang. PHPUnit menggunakan SQLite dalam memori; uji konkurensi memakai berkas sementara terpisah dan dua proses PHP yang membaca saldo sama sebelum menulis. Jangan memakai cache konfigurasi ketika menjalankan tes; bila pernah dibuat, jalankan `php artisan config:clear` dahulu. Pengujian ini tidak melibatkan peserta.
+[Pengujian integrasi](tests/Feature/) mencakup T01–T13, termasuk batas waktu WIB, pembatasan percobaan masuk, akses langsung, integritas mutasi, kegagalan INSERT, paginasi dan seed berulang. PHPUnit menggunakan SQLite dalam memori; uji konkurensi memakai berkas sementara terpisah dan dua proses PHP yang membaca saldo sama sebelum menulis. Jangan memakai cache konfigurasi ketika menjalankan tes; bila pernah dibuat, jalankan `php artisan config:clear` dahulu. Pengujian ini melibatkan peserta.
 
 Hasil verifikasi lokal: **18 tes lulus, 519 asersi, 0 gagal**. Di Chrome, halaman publik, login gagal, kedua dasbor, produk, pratinjau dan konfirmasi mutasi, antrean serta riwayat diperiksa pada 1440 × 900, 820 × 1180 dan 390 × 844. Alur kopi 8 → 4 → 11 dijalankan di basis data uji terpisah supaya data awal aplikasi tetap bisa didemokan.
