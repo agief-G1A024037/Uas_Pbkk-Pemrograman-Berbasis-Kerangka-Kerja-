@@ -2,6 +2,7 @@
     "private": true,
     "type": "module",
     "scripts": {
+        "test": "node --test",
         "prebuild": "node scripts/icons.mjs",
         "predev": "node scripts/icons.mjs",
         "build": "vite build",
