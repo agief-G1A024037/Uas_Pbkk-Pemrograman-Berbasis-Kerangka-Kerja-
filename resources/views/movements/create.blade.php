@@ -77,6 +77,7 @@
                             <div><dt>Stok saat ini</dt><dd data-before></dd></div>
                             <div><dt data-type></dt><dd data-amount></dd></div>
                             <div class="ws-balance"><dt>Stok akhir</dt><dd data-after></dd></div>
+                            <div><dt>Status akhir</dt><dd data-status></dd></div>
                         </dl>
                         <p class="ws-error" data-warning hidden><x-icon name="circle-alert" /><span></span></p>
                     </div>

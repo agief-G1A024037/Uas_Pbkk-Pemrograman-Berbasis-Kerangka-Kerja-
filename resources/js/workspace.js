@@ -148,8 +148,9 @@ function setupMovement(form) {
 
         const before = Number(product.stock);
         const units = n => n + ' ' + product.unit;
-        const { balance, warning } = movementPreview({
-            value: quantity.value, stock: before, outgoing: out, max, unit: product.unit,
+        const { balance, status, warning } = movementPreview({
+            value: quantity.value, stock: before, minimum: Number(product.min),
+            outgoing: out, max, unit: product.unit,
         });
         const valid = balance !== null;
         text('product', product.name);
@@ -158,6 +159,7 @@ function setupMovement(form) {
         text('type', out ? 'Keluar' : 'Masuk');
         text('amount', valid ? (out ? '−' : '+') + units(amount) : '—');
         text('after', valid ? units(balance) : '—');
+        text('status', status ?? '—');
         const hint = form.querySelector('[data-warning]');
         hint.hidden = !warning;
         hint.querySelector('span').textContent = warning;
@@ -165,7 +167,7 @@ function setupMovement(form) {
         quantity.setAttribute('aria-invalid', String(!!warning));
         if (!valid) return;
         form.dataset.message = product.name + ': ' + units(amount) + (out ? ' keluar.' : ' masuk.')
-            + ' Stok berubah dari ' + before + ' menjadi ' + units(balance) + '. '
+            + ' Stok berubah dari ' + before + ' menjadi ' + units(balance) + ' (' + status + '). '
             + (out ? 'Pastikan barang sudah dikeluarkan.' : 'Pastikan barang sudah diterima.');
     }
 

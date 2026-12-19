@@ -1,5 +1,5 @@
 // Samakan format jumlah dengan validasi integer pada MovementRequest.
-export function movementPreview({ value, stock, outgoing, max, unit }) {
+export function movementPreview({ value, stock, minimum, outgoing, max, unit }) {
     if (value === '') return { balance: null, warning: '' };
 
     const quantity = Number(value);
@@ -15,5 +15,8 @@ export function movementPreview({ value, stock, outgoing, max, unit }) {
         return { balance: null, warning: 'Stok akhir melebihi batas ' + max + ' ' + unit + '.' };
     }
 
-    return { balance, warning: '' };
+    // Urutan mengikuti Product::getStatusAttribute, termasuk saat stok tepat di batas.
+    const status = balance === 0 ? 'Habis' : balance <= minimum ? 'Menipis' : 'Aman';
+
+    return { balance, status, warning: '' };
 }
