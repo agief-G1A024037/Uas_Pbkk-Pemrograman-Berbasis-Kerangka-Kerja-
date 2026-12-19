@@ -1,3 +1,5 @@
+import { movementPreview } from './movement-preview.js';
+
 if (document.body.classList.contains('workspace')) {
     document.addEventListener('invalid', event => {
         const field = event.target;
@@ -140,20 +142,16 @@ function setupMovement(form) {
         form.querySelector('[data-placeholder]').hidden = !!product;
         text('unit-label', product?.unit || '');
         quantity.setCustomValidity('');
+        quantity.removeAttribute('aria-invalid');
+        delete form.dataset.message;
         if (!product) return;
 
         const before = Number(product.stock);
-        const balance = before + (out ? -amount : amount);
         const units = n => n + ' ' + product.unit;
-        let warning = '';
-        if (quantity.value && (!Number.isSafeInteger(amount) || amount < 1 || amount > max)) {
-            warning = 'Masukkan jumlah bulat antara 1 dan ' + max + '.';
-        } else if (balance < 0) {
-            warning = 'Jumlah keluar melebihi stok yang tersedia.';
-        } else if (balance > max) {
-            warning = 'Stok akhir melebihi batas ' + units(max) + '.';
-        }
-        const valid = !warning && amount > 0;
+        const { balance, warning } = movementPreview({
+            value: quantity.value, stock: before, outgoing: out, max, unit: product.unit,
+        });
+        const valid = balance !== null;
         text('product', product.name);
         text('before', units(before));
         text('minimum', units(product.min));
@@ -165,6 +163,7 @@ function setupMovement(form) {
         hint.querySelector('span').textContent = warning;
         quantity.setCustomValidity(warning);
         quantity.setAttribute('aria-invalid', String(!!warning));
+        if (!valid) return;
         form.dataset.message = product.name + ': ' + units(amount) + (out ? ' keluar.' : ' masuk.')
             + ' Stok berubah dari ' + before + ' menjadi ' + units(balance) + '. '
             + (out ? 'Pastikan barang sudah dikeluarkan.' : 'Pastikan barang sudah diterima.');
