@@ -2,6 +2,8 @@
 
 **UAS PBKK — Pemrograman Berbasis Kerangka Kerja**
 
+[Unduh presentasi RuangStok dengan catatan pembicara](docs/RuangStok-UAS-PBKK.pptx)
+
 Aplikasi inventaris satu lokasi untuk toko fiktif **Warung Pagi**. Catat barang masuk dan keluar, lihat produk yang mencapai batas minimum, lalu konfirmasikan penerimaan sesuai jumlah yang benar-benar datang. Seluruh data awal sintetis.
 
 ## Mulai di Windows PowerShell
@@ -44,7 +46,7 @@ Jika akun dibuat dari konfigurasi lokal, buka `.env` (bukan `.env.example`). Sal
 Lakukan pada data awal saat pengeluaran contoh masih dalam tujuh hari kalender WIB:
 
 1. **Produk** → cari `KOP-001` (Kopi Bubuk 200 g). Stok 8 bungkus, minimum 5, keluar tujuh hari 10.
-2. **Keluar** → jumlah 4 → **Periksa mutasi** → **Simpan mutasi**. Stok 4, status Menipis. Total keluar menjadi 14, cadangan 6, target 11, saran 7.
+2. Pilih **Keluar** dan isi jumlah 4. Pratinjau menunjukkan stok akhir 4 bungkus dengan status **Menipis**. Pilih **Periksa mutasi**, lalu **Simpan mutasi**. Total keluar menjadi 14, cadangan 6, target 11, saran 7.
 3. Di **Isi ulang**, pilih **Catat barang masuk** pada kopi. Produk dan jumlah terisi, tetapi stok belum berubah. Periksa penerimaan 7 bungkus, lalu konfirmasi. Stok menjadi 11 dan produk keluar dari antrean. Jika hanya menerima sebagian, ubah jumlah sebelum menyimpan.
 4. Lihat **Riwayat** dan filter berdasarkan produk, jenis atau tanggal WIB. Coba masuk sebagai staf untuk memeriksa perbedaan akses.
 
@@ -64,9 +66,12 @@ Diagram: [hak akses](diagram/01-kebutuhan-dan-akses.mmd), [alur mutasi](diagram/
 php artisan test
 php vendor/bin/pint --test
 composer validate --no-check-publish
+npm.cmd test
 npm.cmd run build
 ```
 
-[Pengujian integrasi](tests/Feature/) mencakup T01–T13, termasuk batas waktu WIB, pembatasan percobaan masuk, akses langsung, integritas mutasi, kegagalan INSERT, paginasi dan seed berulang. PHPUnit menggunakan SQLite dalam memori; uji konkurensi memakai berkas sementara terpisah dan dua proses PHP yang membaca saldo sama sebelum menulis. Jangan memakai cache konfigurasi ketika menjalankan tes; bila pernah dibuat, jalankan `php artisan config:clear` dahulu. Pengujian ini melibatkan peserta.
+[Tes JavaScript](tests/js/movement-preview.test.js) memeriksa status akhir, batas stok dan jumlah yang tidak valid. Perintah `npm.cmd test` memakai modul bawaan Node.js dan tidak membutuhkan server Laravel.
 
-Hasil verifikasi lokal: **18 tes lulus, 519 asersi, 0 gagal**. Di Chrome, halaman publik, login gagal, kedua dasbor, produk, pratinjau dan konfirmasi mutasi, antrean serta riwayat diperiksa pada 1440 × 900, 820 × 1180 dan 390 × 844. Alur kopi 8 → 4 → 11 dijalankan di basis data uji terpisah supaya data awal aplikasi tetap bisa didemokan.
+[Pengujian integrasi](tests/Feature/) mencakup T01–T13, termasuk batas waktu WIB, pembatasan percobaan masuk, akses langsung, integritas mutasi, kegagalan INSERT, paginasi dan seed berulang. PHPUnit menggunakan SQLite dalam memori. Uji konkurensi memakai berkas sementara terpisah dan dua proses PHP yang membaca saldo sama sebelum menulis. Jangan memakai cache konfigurasi ketika menjalankan tes. Bila pernah dibuat, jalankan `php artisan config:clear` dahulu. Evaluasi pada Bab 5 laporan UAS menggunakan simulasi AI dengan data sintetis tanpa peserta manusia.
+
+Hasil verifikasi lokal mencakup **18 tes Laravel dengan 519 asersi dan 8 tes JavaScript, semuanya lulus**. Di Chrome, halaman publik, login gagal, kedua dasbor, produk, pratinjau dan konfirmasi mutasi, antrean serta riwayat diperiksa pada 1440 × 900, 820 × 1180 dan 390 × 844. Alur kopi 8 → 4 → 11 dijalankan di basis data uji terpisah supaya data awal aplikasi tetap bisa didemokan.
